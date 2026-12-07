@@ -10,7 +10,7 @@ Repo: [`ChristianSRgit/CirujeAR`](https://github.com/ChristianSRgit/CirujeAR). S
 
 ### Lo que pidió Juan el 07/12
 
-- **Base de datos en Supabase.** Proyecto `CirujeAR` en la org "Swift" del dashboard (plan Free, región `us-west-2`). Guías: [tutorial con Swift](https://supabase.com/docs/guides/getting-started/tutorials/with-swift#set-up-the-database-schema) y [post de supabase-swift](https://supabase.com/blog/supabase-swift).
+- **Base de datos en Supabase.** Proyecto `CirujeAR` en la org "Swift" (plan Free). Hay que recrearlo en `sa-east-1` (São Paulo): hoy está en `us-west-2` y vacío. Guías: [tutorial con Swift](https://supabase.com/docs/guides/getting-started/tutorials/with-swift#set-up-the-database-schema) y [post de supabase-swift](https://supabase.com/blog/supabase-swift).
 - **ERD (diagrama entidad-relación) antes de crear tablas.** Relevar todo lo que la app va a guardar, para no tener que rearmar las relaciones después.
 - **Todo el código en inglés:** tipos, variables, enums, assets.
 - **`User` como struct `Decodable`.**
@@ -20,14 +20,15 @@ Repo: [`ChristianSRgit/CirujeAR`](https://github.com/ChristianSRgit/CirujeAR). S
 
 ### Orden para la semana
 
-1. ⬜ **Cerrar el relevamiento del ERD.** Las preguntas abiertas están en la sesión de Claude del 07/12. Con las respuestas se escribe `docs/erd.md` (diagrama Mermaid) y el ADR 0003 (Supabase como backend).
-2. ⬜ **Revisar y mergear [PR #3](https://github.com/ChristianSRgit/CirujeAR/pull/3):** trae los cambios de Juan del 07/12 (formato del Presenter y permiso de cámara). Primero compilarlo en la VM.
-3. ⬜ **Pasar el código a inglés** (`Cirujano` → `User`, `Objeto` → `Item`, colores del Asset Catalog, etc.). Rehacer el cambio de Juan a `Objeto` (`status`, `location`, `reporterId`, `collectorId`) de acuerdo con el ERD: tal como vino en el zip no compila.
+1. ✅ **Relevamiento del ERD cerrado el 07/12.** El ERD, el ADR 0003 (Supabase), el ADR 0004 (pestañas) y la migración SQL están en [PR #4](https://github.com/ChristianSRgit/CirujeAR/pull/4): leerlo y mergear.
+   - ⬜ Recrear el proyecto de Supabase en `sa-east-1` y aplicarle la migración.
+2. ⬜ **Compilar en la VM y mergear [PR #3](https://github.com/ChristianSRgit/CirujeAR/pull/3):** el `Objeto` de Juan, adaptado para que compile, más el formato del Presenter y el permiso de cámara.
+3. ⬜ **Pasar el código a inglés** (`Cirujano` → `User`, `Objeto` → `Item`, colores del Asset Catalog, etc.). Alinear el `Objeto` de Juan con el ERD: `Item`, `enum ItemStatus` en camelCase, `latitude`/`longitude` en vez de `location`.
 4. ⬜ **Instalar supabase-swift con Swift Package Manager.** URL y anon key en `Secrets.plist`, que va al `.gitignore`. Un solo `SupabaseClient` compartido.
 5. ⬜ **Crear las tablas del ERD en Supabase** (SQL en una migración versionada en el repo), con RLS y datos de ejemplo que reemplacen a `dashboard_mock.json`.
 6. ⬜ **El Worker del Dashboard lee de Supabase en vez del mock.** Por el ADR 0001 sólo cambia el Worker; Interactor, Presenter y View no se tocan.
-7. ⬜ **Navegación** (pestañas a confirmar) **y pantalla Objetos:** listado con nav bar.
-8. ⬜ **Si da el tiempo: auth y perfil.** Login, tabla de perfiles atada a `auth.users` y pantalla de perfil.
+7. ⬜ **Tab bar con Inicio / Objetos / Perfil** ([ADR 0004](https://github.com/ChristianSRgit/CirujeAR/blob/docs/erd-supabase/docs/adr/0004-navegacion-inicio-objetos-perfil.md)) **y pantalla Objetos:** listado con nav bar.
+8. ⬜ **Si da el tiempo: auth y perfil.** Login con OTP por email de Supabase; pantalla Perfil con username, avatar, insignia destacada, puntos y recolecciones. La tabla `profiles` ya está en el esquema.
 
 ### Backlog (sin fecha)
 
@@ -45,7 +46,8 @@ Repo: [`ChristianSRgit/CirujeAR`](https://github.com/ChristianSRgit/CirujeAR). S
 - **Loaders (Juan):** menos de 300 ms, skeleton; entre 300 ms y 1,5 s, spinner; más de unos 10 s, barra de progreso.
 - **Datos:** el Worker trae los datos crudos y el Presenter los formatea.
 - **Proceso de estudio:** un archivo por vez. Antes de cada cambio, leer el código real de la VM y explicar el concepto. La teoría nueva va a `ApuntesTeoria.md`.
-- **Git:** una rama y un PR por tarea. Juan prefiere el squash merge (es sugerencia, no regla).
+- **Git:** una rama y un PR por tarea; Claude puede correr git. Juan prefiere el squash merge (es sugerencia, no regla).
+- **Idioma:** el código en inglés; lo que ve el usuario, en español (String Catalog).
 - **Xcode:** si avisa *"has been modified by another application"*, elegir **Use Version on Disk**.
 
 ## 🥈 Prioridad 2 — práctica UIKit en paralelo
