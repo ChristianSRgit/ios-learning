@@ -10,7 +10,7 @@ Repo: [`ChristianSRgit/CirujeAR`](https://github.com/ChristianSRgit/CirujeAR). S
 
 ### Lo que pidió Juan el 07/12
 
-- **Base de datos en Supabase.** Proyecto `CirujeAR` en la org "Swift" (plan Free). Hay que recrearlo en `sa-east-1` (São Paulo): hoy está en `us-west-2` y vacío. Guías: [tutorial con Swift](https://supabase.com/docs/guides/getting-started/tutorials/with-swift#set-up-the-database-schema) y [post de supabase-swift](https://supabase.com/blog/supabase-swift).
+- **Base de datos en Supabase.** Proyecto `CirujeAR` en la org "Swift" (plan Free), región `sa-east-1` (São Paulo), ref `yjlrvudofvhkdexcsiew`. Esquema inicial aplicado el 07/12. Guías: [tutorial con Swift](https://supabase.com/docs/guides/getting-started/tutorials/with-swift#set-up-the-database-schema) y [post de supabase-swift](https://supabase.com/blog/supabase-swift).
 - **ERD (diagrama entidad-relación) antes de crear tablas.** Relevar todo lo que la app va a guardar, para no tener que rearmar las relaciones después.
 - **Todo el código en inglés:** tipos, variables, enums, assets.
 - **`User` como struct `Decodable`.**
@@ -21,14 +21,15 @@ Repo: [`ChristianSRgit/CirujeAR`](https://github.com/ChristianSRgit/CirujeAR). S
 ### Orden para la semana
 
 1. ✅ **Relevamiento del ERD cerrado el 07/12.** El ERD, el ADR 0003 (Supabase), el ADR 0004 (pestañas) y la migración SQL están en [PR #4](https://github.com/ChristianSRgit/CirujeAR/pull/4): leerlo y mergear.
-   - ⬜ Recrear el proyecto de Supabase en `sa-east-1` y aplicarle la migración.
+   - ✅ Proyecto recreado en `sa-east-1` con la migración inicial aplicada y verificada (07/12).
+   - ⬜ Aplicar la segunda migración (`…130000_explicit_api_grants.sql`, permisos de lectura explícitos) en el SQL Editor.
 2. ⬜ **Compilar en la VM y mergear [PR #3](https://github.com/ChristianSRgit/CirujeAR/pull/3):** el `Objeto` de Juan, adaptado para que compile, más el formato del Presenter y el permiso de cámara.
 3. ⬜ **Pasar el código a inglés** (`Cirujano` → `User`, `Objeto` → `Item`, colores del Asset Catalog, etc.). Alinear el `Objeto` de Juan con el ERD: `Item`, `enum ItemStatus` en camelCase, `latitude`/`longitude` en vez de `location`.
 4. ⬜ **Instalar supabase-swift con Swift Package Manager.** URL y anon key en `Secrets.plist`, que va al `.gitignore`. Un solo `SupabaseClient` compartido.
 5. ⬜ **Crear las tablas del ERD en Supabase** (SQL en una migración versionada en el repo), con RLS y datos de ejemplo que reemplacen a `dashboard_mock.json`.
 6. ⬜ **El Worker del Dashboard lee de Supabase en vez del mock.** Por el ADR 0001 sólo cambia el Worker; Interactor, Presenter y View no se tocan.
 7. ⬜ **Tab bar con Inicio / Objetos / Perfil** ([ADR 0004](https://github.com/ChristianSRgit/CirujeAR/blob/docs/erd-supabase/docs/adr/0004-navegacion-inicio-objetos-perfil.md)) **y pantalla Objetos:** listado con nav bar.
-8. ⬜ **Si da el tiempo: auth y perfil.** Login con OTP por email de Supabase; pantalla Perfil con username, avatar, insignia destacada, puntos y recolecciones. La tabla `profiles` ya está en el esquema.
+8. ⬜ **Si da el tiempo: auth y perfil.** Login con OTP por email de Supabase (antes: poner `{{ .Token }}` en el template "Magic Link" para que llegue un código y no un link); pantalla Perfil con username, avatar, insignia destacada, puntos y recolecciones. La tabla `profiles` ya está en el esquema.
 
 ### Backlog (sin fecha)
 
