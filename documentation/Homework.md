@@ -22,7 +22,8 @@ Repo: [`ChristianSRgit/CirujeAR`](https://github.com/ChristianSRgit/CirujeAR). S
 
 1. ✅ **Relevamiento del ERD cerrado el 07/12.** El ERD, el ADR 0003 (Supabase), el ADR 0004 (pestañas) y la migración SQL están en [PR #4](https://github.com/ChristianSRgit/CirujeAR/pull/4): leerlo y mergear.
    - ✅ Proyecto recreado en `sa-east-1` con la migración inicial aplicada y verificada (07/12).
-   - ⬜ Aplicar la segunda migración (`…130000_explicit_api_grants.sql`, permisos de lectura explícitos) en el SQL Editor.
+   - ✅ Segunda migración (`…130000_explicit_api_grants.sql`, lectura explícita) aplicada el 07/12.
+   - ⬜ Aplicar la tercera (`…140000_revoke_unused_privileges.sql`): saca TRUNCATE a las tablas y la escritura a las vistas.
 2. ⬜ **Compilar en la VM y mergear [PR #3](https://github.com/ChristianSRgit/CirujeAR/pull/3):** el `Objeto` de Juan, adaptado para que compile, más el formato del Presenter y el permiso de cámara.
 3. ⬜ **Pasar el código a inglés** (`Cirujano` → `User`, `Objeto` → `Item`, colores del Asset Catalog, etc.). Alinear el `Objeto` de Juan con el ERD: `Item`, `enum ItemStatus` en camelCase, `latitude`/`longitude` en vez de `location`.
 4. ⬜ **Instalar supabase-swift con Swift Package Manager.** URL y anon key en `Secrets.plist`, que va al `.gitignore`. Un solo `SupabaseClient` compartido.
