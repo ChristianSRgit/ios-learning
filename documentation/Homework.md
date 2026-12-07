@@ -24,7 +24,8 @@ Repo: [`ChristianSRgit/CirujeAR`](https://github.com/ChristianSRgit/CirujeAR). S
    - ✅ Proyecto recreado en `sa-east-1` con la migración inicial aplicada y verificada (07/12).
    - ✅ Segunda migración (`…130000_explicit_api_grants.sql`, lectura explícita) aplicada el 07/12.
    - ✅ Tercera (`…140000_revoke_unused_privileges.sql`) aplicada el 07/12: anon y authenticated quedan sólo con SELECT.
-2. ⬜ **Compilar en la VM y mergear [PR #3](https://github.com/ChristianSRgit/CirujeAR/pull/3):** el `Objeto` de Juan, adaptado para que compile, más el formato del Presenter y el permiso de cámara.
+   - ⬜ **Arrancar por acá la próxima sesión:** apagar "Grant API access to new tables automatically" (Settings → API del proyecto). Desde el ADR 0003, cada migración declara sus permisos.
+2. ⬜ ([issue #5](https://github.com/ChristianSRgit/CirujeAR/issues/5)) **Compilar en la VM y mergear [PR #3](https://github.com/ChristianSRgit/CirujeAR/pull/3):** el `Objeto` de Juan, adaptado para que compile, más el formato del Presenter y el permiso de cámara.
 3. ⬜ **Pasar el código a inglés** (`Cirujano` → `User`, `Objeto` → `Item`, colores del Asset Catalog, etc.). Alinear el `Objeto` de Juan con el ERD: `Item`, `enum ItemStatus` en camelCase, `latitude`/`longitude` en vez de `location`.
 4. ⬜ **Instalar supabase-swift con Swift Package Manager.** URL y anon key en `Secrets.plist`, que va al `.gitignore`. Un solo `SupabaseClient` compartido.
 5. ⬜ **Crear las tablas del ERD en Supabase** (SQL en una migración versionada en el repo), con RLS y datos de ejemplo que reemplacen a `dashboard_mock.json`.
